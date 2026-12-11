@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-164014-2A76-LagneauOddLucasSquareFibonacciDivisors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$, define\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$\n\nProve that for every nonnegative integer $n$,\n$$a(6n+3)=1.$$",
+          "title": "Lagneau’s first conjecture on Fibonacci divisors of Lucas squares plus one",
+          "value": "Determines the exact number of distinct Fibonacci divisors of a Lucas number squared plus one when its index is an odd multiple of three."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，定义\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$\n\n证明对每个非负整数 $n$，都有\n$$a(6n+3)=1.$$",
+          "title": "Lagneau 关于卢卡斯数平方加一的斐波那契约数的第一条猜想",
+          "value": "确定下标为三的奇数倍时，卢卡斯数平方加一的不同斐波那契约数的个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Lagneau"
+        ],
+        "locator": "OEIS A339669, Comments, Conjecture One, with the counting convention in Example.",
+        "path": "README.md",
+        "prior_credit": "Michel Lagneau proposed Conjecture One in the OEIS entry and reported a finite computational verification there.",
+        "revision": "e5980d0ec9c8e0e6b759088f8f41489713dc79b4",
+        "sha256": "1e566f5c57e994f947b2ca22475c74823245973a68d922cb568c3bddd9567ec8"
+      },
+      "state": "preparing",
+      "target_digest": "fe3e5af3be2b5b0ddf153d99d2219f315344c1de3592831b067efb80eb1ae3a8"
+    }
+  }
 }
