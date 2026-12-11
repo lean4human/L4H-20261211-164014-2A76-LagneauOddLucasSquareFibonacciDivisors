@@ -24,6 +24,30 @@
           "value": "确定下标为三的奇数倍时，卢卡斯数平方加一的不同斐波那契约数的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameters may be zero. The first Lucas index tested by the conjecture is three. Fibonacci indices one and two produce the same divisor value and contribute once.",
+        "correspondence": {
+          "conclusion": "At every Lucas index congruent to three modulo six, the square of the Lucas term increased by one has exactly one distinct positive Fibonacci divisor.",
+          "correspondence": "The Lean target defines the Lucas recurrence, uses the standard natural Fibonacci sequence, and counts a set of positive natural divisor values with an existential Fibonacci index. Its conclusion uses precisely the progression and count in the first conjecture.",
+          "definitions": "The Lucas sequence starts at two and one. The Fibonacci sequence starts at zero and one. Both use the sum of the preceding terms. The count is the cardinality of the set of distinct positive Fibonacci divisor values.",
+          "hypotheses": "All indices and counted divisors have natural-number domains, with positivity imposed on each candidate divisor. The universal parameter ranges over all natural numbers.",
+          "reviewer": "site-review-W6fuRpUdONPY3F0gwLwN_NSy6k30I-CXmaZmcnnhmKQ",
+          "scope": "The first numbered conjecture is the sole target. The second asks independently for a count of two on each of the other two odd residue classes modulo six.",
+          "source_statement": "The comments of entry A339669 give Lagneau’s first conjecture. The sequence name identifies the quantity counted, the example specifies the convention, and the cross-references identify the two sequences."
+        },
+        "dependencies": "Mathlib supplies the natural Fibonacci sequence, natural arithmetic, and set cardinality. The target defines the Lucas sequence locally.",
+        "domains": "Nonnegative indices in the manuscript and the OEIS offset agree with the natural-number domains in Lean. Positivity excludes zero as a candidate divisor.",
+        "evidence": {
+          "audit_sha256": "b9b5ba634c5437f79bd2b860a5c23c9581f0f027702ac02cebd8c38475cb4075",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db98bfd610d38d96141fc39ba58c839c48e26a0d77b69b2aee02bd914c4f9f54"
+        },
+        "nonvacuity": "The counted set is finite since its positive members divide a positive integer. It contains one for every Lucas index, witnessed by the Fibonacci term at index one.",
+        "preparer": "site-publication-e5980d0ec9c8e0e6b759088f8f41489713dc79b4",
+        "reviewer": "site-review-W6fuRpUdONPY3F0gwLwN_NSy6k30I-CXmaZmcnnhmKQ",
+        "source_sha256": "1e566f5c57e994f947b2ca22475c74823245973a68d922cb568c3bddd9567ec8",
+        "target_digest": "fe3e5af3be2b5b0ddf153d99d2219f315344c1de3592831b067efb80eb1ae3a8"
+      },
       "source": {
         "authors": [
           "Michel Lagneau"
@@ -34,7 +58,7 @@
         "revision": "e5980d0ec9c8e0e6b759088f8f41489713dc79b4",
         "sha256": "1e566f5c57e994f947b2ca22475c74823245973a68d922cb568c3bddd9567ec8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe3e5af3be2b5b0ddf153d99d2219f315344c1de3592831b067efb80eb1ae3a8"
     }
   }
