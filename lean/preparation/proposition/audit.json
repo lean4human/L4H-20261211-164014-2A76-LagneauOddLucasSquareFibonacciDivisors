@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zeroth Fibonacci term has value zero, so that value is excluded by the positive-divisor filter.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "A positive divisor qualifies as a Fibonacci divisor when some index in that sequence has the given divisor value.",
+      "definitions": "Mathlib’s natural Fibonacci sequence starts with zero and one and takes each subsequent term as the sum of its two predecessors.",
+      "dependencies": "The Mathlib import supplies the natural Fibonacci function in the existential membership condition.",
+      "hypotheses": "The positivity requirement is on the divisor value. The Fibonacci witness index ranges over all natural numbers.",
+      "nonvacuity": "The Fibonacci term at index one is one and supplies a Fibonacci divisor for each Lucas index.",
+      "quantifiers": "The recurrence holds at every nonnegative index, and the witness for a Fibonacci value ranges over all natural indices.",
+      "scope_and_credit": "The cross-reference to A000045 in Lagneau’s entry identifies the Fibonacci sequence, its initial values and its recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two indices use the base cases, and the first recursive step gives the Lucas value three at index two.",
+      "clause": "lucas-sequence",
+      "conclusion": "The local Lean function denotes the Lucas term that the original sequence description squares at every natural index.",
+      "definitions": "The local Lean definition starts the Lucas sequence at two and one and takes each later term as the sum of its two predecessors.",
+      "dependencies": "The target directly defines the Lucas function by natural recursion and addition.",
+      "hypotheses": "The recursive branch covers every index from two onward, starting at the step with parameter zero.",
+      "nonvacuity": "The square of each Lucas term increased by one is positive, including at the first two indices.",
+      "quantifiers": "The Lucas recurrence applies at every nonnegative step, and the local function has natural domain.",
+      "scope_and_credit": "The cross-reference to A000032 in Lagneau’s entry specifies the Lucas recurrence and both initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding one gives a positive integer. Each of its positive divisors is bounded by this integer, so the set is finite.",
+      "clause": "positive-fibonacci-divisor-set",
+      "conclusion": "The Lean set cardinality gives the displayed count because both definitions select the same positive divisor values.",
+      "definitions": "The Lean set filters by positive value, divisibility of the Lucas square plus one, and equality with a Fibonacci term.",
+      "dependencies": "The count uses natural divisibility, Mathlib’s natural Fibonacci function and set cardinality, and the local Lucas function.",
+      "hypotheses": "The three filters apply together to the same divisor value, and the divisibility test is applied to the Lucas square after adding one.",
+      "nonvacuity": "The divisor value one belongs to the set at every Lucas index because it divides the positive argument and is the Fibonacci term at index one.",
+      "quantifiers": "The count is defined at every nonnegative Lucas index. The divisor is a positive natural number and the Fibonacci index is existential.",
+      "scope_and_credit": "The OEIS entry name specifies the arithmetic object, and the example at index eight illustrates the count of distinct positive Fibonacci divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality of the first two positive Fibonacci terms verifies the stated counting convention at their common value.",
+      "clause": "distinct-values",
+      "conclusion": "The first and second Fibonacci indices give the same value one. A single member of the set contributes one to its cardinality.",
+      "definitions": "The elements of the set are natural divisor values. Equality to a Fibonacci term is a condition on those values.",
+      "dependencies": "The set cardinality supplied by Mathlib depends on its members and is independent of which index certifies membership.",
+      "hypotheses": "Repeated Fibonacci terms satisfy the same membership condition on their shared value. Positivity excludes the value zero.",
+      "nonvacuity": "The original example at index eight counts five divisor values and lists one exactly once.",
+      "quantifiers": "Each positive divisor value is considered once. The existential witness index only certifies membership.",
+      "scope_and_credit": "The Example section of Lagneau’s entry establishes the convention by listing five distinct positive Fibonacci divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero parameter gives Lucas index three. The OEIS data records a count of one at this first instance.",
+      "clause": "universal-conjecture-one",
+      "conclusion": "The Lean goal is the positive assertion that the number of counted divisors equals one at each specified Lucas index.",
+      "definitions": "The count is the previously defined number of distinct positive Fibonacci divisors of the Lucas square plus one.",
+      "dependencies": "The proposition depends on the local count definition and natural arithmetic. The target is a proposition whose proof is a separate artifact.",
+      "hypotheses": "The index is congruent to three modulo six by construction, and the reported finite verification is background to the universal conjecture.",
+      "nonvacuity": "The universal family includes the zero parameter, and each counted set contains one. The asserted count says this value exhausts the set.",
+      "quantifiers": "The target quantifies over every natural parameter from zero onward.",
+      "scope_and_credit": "The assertion corresponds to Michel Lagneau’s first numbered conjecture. The second numbered conjecture gives separate equalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db98bfd610d38d96141fc39ba58c839c48e26a0d77b69b2aee02bd914c4f9f54",
+  "repository": "lean4human/L4H-20261211-164014-2A76-LagneauOddLucasSquareFibonacciDivisors",
+  "reviewer_operation": "site-review-W6fuRpUdONPY3F0gwLwN_NSy6k30I-CXmaZmcnnhmKQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry name and cross-references determine the counted objects and both sequences. The example establishes the distinct positive divisor convention, including a single contribution from one. The offset and first conjecture support every nonnegative parameter and the count of exactly one on the progression with residue three modulo six. The reported finite check motivates the conjecture. The second numbered conjecture states an independent problem.",
+  "source_digest": "1e566f5c57e994f947b2ca22475c74823245973a68d922cb568c3bddd9567ec8",
+  "target_id": "proposition"
+}
